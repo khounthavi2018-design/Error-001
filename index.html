@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question for You ❤️</title>
+<style>
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Arial", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffeef4, #f3f0ff);
+}
+
+/* กล่องหลัก */
+.frame {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  text-align: center;
+  width: 320px;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+  color: #ff7aa2;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* รูป */
+img {
+  max-width: 260px;
+  border-radius: 20px;
+  margin: 10px 0 20px;
+}
+
+/* ปุ่ม */
+.btn {
+  border: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-size: 18px;
+  cursor: pointer;
+  margin: 8px;
+  transition: all 0.25s ease;
+}
+
+/* Yes */
+.yes {
+  background: #ffb3c7;
+  color: #fff;
+}
+
+.yes:hover {
+  background: #ff94b3;
+  transform: scale(1.08);
+}
+
+/* No */
+.no {
+  background: #e6e6e6;
+  color: #666;
+}
+
+.no:hover {
+  background: #d6d6d6;
+}
+
+/* ปุ่ม Love ตอนสุดท้าย */
+.love {
+  background: linear-gradient(135deg, #ff9acb, #ffc3a0);
+  color: white;
+  font-size: 28px !important;
+  padding: 18px 45px;
+  box-shadow: 0 10px 25px rgba(255,150,180,0.4);
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.08);}
+  100% {transform: scale(1);}
+}
+
+/* กล่องข้อความ */
+.message-box {
+  background: #fff5fa;
+  border-radius: 20px;
+  padding: 18px;
+  color: #ff6f9f;
+  font-size: 20px;
+  box-shadow: inset 0 0 0 2px #ffd6e6;
+}
+</style>
+</head>
+<body>
+
+<div class="frame" id="mainFrame">
+  <h1 id="question">ຮັກຂ້ອຍຢູ່ບໍ~~? 💖</h1>
+  <img id="gif" src="https://media.tenor.com/76BaX0eo304AAAAj/kitty-kitty-heart.gif" alt="cute gif">
+  <div id="btnContainer"></div>
+</div>
+
+<script>
+  const gif = document.getElementById('gif');
+  const question = document.getElementById('question');
+  const btnContainer = document.getElementById('btnContainer');
+  let yesBtnSize = 18;
+  let noCount = 0;
+
+  // แก้ตรงนี้เพื่อเปลี่ยนรูปเมื่อกด no
+  let gifs = ["https://media.tenor.com/76BaX0eo304AAAAj/kitty-kitty-heart.gif", 
+    "https://media1.tenor.com/m/wVAjxnPa81IAAAAd/cat-cat-gif.gif",
+    "https://media1.tenor.com/m/f6ts3WWJa-8AAAAC/funny-cats-funny.gif",
+    "https://media1.tenor.com/m/kEZzd8WrRpAAAAAC/peach-peach-and-goma.gif",
+    "https://media.tenor.com/C35t4Pf5GlgAAAAi/peach-and-goma-cute.gif",
+    "https://media1.tenor.com/m/troWhJKIjZsAAAAC/hey-cat.gif"
+  ]
+
+  function initButtons() {
+    btnContainer.innerHTML = `
+      <button class="btn yes" id="yesBtn">Yes 💕</button>
+      <button class="btn no" id="noBtn">No 😢</button>
+    `;
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    yesBtn.addEventListener('click', () => yesClick(yesBtn));
+    noBtn.addEventListener('click', () => noClick(yesBtn, noBtn));
+  }
+
+  function resetPage() {
+    noCount = 0;
+    yesBtnSize = 18;
+    question.textContent = "ຮັກຂ້ອຍບໍ? 💖";
+    // แก้ตรงนี้เพื่อเปลี่ยนรูปหน้าแรก
+    gif.src = "https://media.tenor.com/76BaX0eo304AAAAj/kitty-kitty-heart.gif";
+    initButtons();
+  }
+
+  function yesClick(yesBtn) {
+    // แก้ตรงนี้เพื่อเปลี่ยนรูปเมื่อกด yes
+    gif.src = "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif";
+    question.textContent = "ໂດຍ ຂ້ອຍກະຮັກເຈົ້າຄືກັນ 💗";
+    btnContainer.innerHTML = `<button class="btn" id="homeBtn">Home 🏠</button>`;
+    document.getElementById('homeBtn').addEventListener('click', resetPage);
+  }
+
+  function noClick(yesBtn, noBtn) {
+    yesBtnSize += 10;
+    yesBtn.style.fontSize = yesBtnSize + 'px';
+    noCount++;
+    gif.src = gifs[noCount]
+    if (noCount >= 5) {
+      noBtn.remove();
+      yesBtn.textContent = "Love ❤️";
+      yesBtn.classList.add('love');
+      yesBtn.onclick = () => {
+        // แก้ตรงนี้เพื่อเปลี่ยนรูปเมื่อกด love
+        gif.src = "https://media1.tenor.com/m/qR1sGRNmfqsAAAAC/besito-catlove.gif";
+        question.innerHTML = `<div class="message-box">ເຈົ້າໜີຄວາມຮັກຂ້ອຍບໍ່ລອດດອກ😘</div>`;
+        btnContainer.innerHTML = `<button class="btn" id="homeBtn">Home 🏠</button>`;
+        document.getElementById('homeBtn').addEventListener('click', resetPage);
+      };
+    }
+  }
+
+  resetPage();
+</script>
+
+</body>
+</html>
